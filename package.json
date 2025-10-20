@@ -12,11 +12,7 @@
     "lint:fix": "eslint . --ext .js,.ts,.jsx,.tsx --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "husky install",
-    "prisma:migrate": "npx prisma migrate dev",
-    "prisma:migrate:make": "npx prisma migrate dev --create-only",
-    "prisma:studio": "npx prisma studio",
-    "postinstall": "prisma generate"
+    "prepare": "husky install"
   },
   "keywords": [],
   "author": "",

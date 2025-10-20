@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "git": {
+    "deploymentEnabled": true
+  },
+  "builds": [
+    {
+      "src": "src/app.ts",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/docs/(.*)",
+      "dest": "src/app.ts"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "src/app.ts"
+    }
+  ]
+}

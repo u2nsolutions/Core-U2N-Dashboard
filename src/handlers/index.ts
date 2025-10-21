@@ -1,5 +1,4 @@
-import supabaseBucketFilesHandler from './supabase-bucket-files.handler';
-import supabaseBucketHandler from './supabase-bucket.handler';
-import userHandler from './user.handler';
+import sectionItemHandler from './section-item.handler';
+import sectionHandler from './section.handler';
 
-export { supabaseBucketFilesHandler, supabaseBucketHandler, userHandler };
+export { sectionHandler, sectionItemHandler };

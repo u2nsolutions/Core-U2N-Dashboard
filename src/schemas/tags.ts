@@ -1,7 +1,6 @@
 const TAGS = {
-  user: 'User',
-  supabaseBucket: 'Supabase Bucket',
-  supabaseBucketFiles: 'Supabase Bucket Files',
+  section: 'Section',
+  sectionItem: 'Section Item',
 };
 
 export { TAGS };

@@ -8,9 +8,8 @@ const swaggerPlugin = async (fastify: FastifyInstance) => {
     await fastify.register(fastifySwagger, {
       openapi: {
         info: {
-          title: 'Microservice Template',
-          description:
-            'This is a microservice template for Node.js with TypeScript and Fastify.',
+          title: 'U2N-Dashboard',
+          description: 'U2N-Dashboard API Documentation',
           version: '1.0.0',
         },
       },

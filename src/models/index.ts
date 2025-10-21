@@ -1,1 +1,2 @@
-export * from './user.model';
+export * from './section-item.model';
+export * from './section.model';

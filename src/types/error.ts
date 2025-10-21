@@ -7,4 +7,4 @@ export interface IError {
   description?: string;
 }
 
-export interface IErrorParse extends IError {}
+export type IErrorParse = IError;

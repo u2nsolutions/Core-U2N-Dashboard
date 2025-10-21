@@ -11,7 +11,7 @@ export const schema = {
     },
     NODE_ENV: {
       type: 'string',
-      enum: ['development', 'production'],
+      enum: ['local', 'development', 'production'],
     },
     LOG_LEVEL: {
       type: 'string',

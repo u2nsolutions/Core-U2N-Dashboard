@@ -40,6 +40,7 @@ const STATUS_CODES = {
 
 const PRISMA_DB_ERRORS = {
   P2002: { statusCode: 409, errorCode: 'UNIQUE_KEY_VIOLATION' },
+  P2025: { statusCode: 404, errorCode: 'RECORD_NOT_FOUND' },
 };
 
 const REQUEST_VALIDATION_ERROR = 'REQUEST_VALIDATION_ERROR';

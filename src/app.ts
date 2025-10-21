@@ -6,13 +6,8 @@ import fastifyHealthcheck from 'fastify-healthcheck';
 
 import { errorHandler } from './error/handler';
 import { extractLogTrace, requestLogging, responseLogging } from './hooks';
-import ajv from './plugins/ajv';
-import prismaPlugin from './plugins/prisma';
-import supabase from './plugins/supabase';
-import supabaseStorageBucketPlugin from './plugins/supabase/storage-bucket';
-import supabaseStoragePlugin from './plugins/supabase/storage-file';
-import swagger from './plugins/swagger';
-import { supabaseBucketFilesRoutes, supabaseBucketRoutes, userRoutes } from './routes';
+import { ajv, prismaPlugin, supabase, swagger } from './plugins';
+import { sectionItemRoutes, sectionRoutes } from './routes';
 import { schema } from './schemas';
 import logger from './utils/logger';
 
@@ -49,10 +44,9 @@ async function buildFastify(): Promise<FastifyInstance> {
       fileSize: 1024 * 1024 * 50, // 50MB
     },
   });
-  if (server.config.NODE_ENV === 'production') {
+
+  if (['production', 'development'].includes(server.config.NODE_ENV)) {
     await server.register(supabase);
-    await server.register(supabaseStorageBucketPlugin);
-    await server.register(supabaseStoragePlugin);
   }
 
   server.log = logger(server);
@@ -62,14 +56,19 @@ async function buildFastify(): Promise<FastifyInstance> {
   server.addHook('preValidation', requestLogging);
   server.addHook('onResponse', responseLogging);
 
-  server.get('/', async (_req, reply) => {
-    return reply.status(200).send({
-      message: `Welcome to Core-U2N-Center API!`,
-    });
-  });
-  server.register(userRoutes, { prefix: '/api/v1' });
-  server.register(supabaseBucketRoutes, { prefix: '/api/v1' });
-  server.register(supabaseBucketFilesRoutes, { prefix: '/api/v1' });
+  server.get(
+    '/',
+    {
+      schema: { hide: true },
+    },
+    async (_req, reply) => {
+      return reply.status(200).send({
+        message: `Welcome to Core-U2N-Dashboard API!`,
+      });
+    }
+  );
+  server.register(sectionRoutes, { prefix: '/api/v1' });
+  server.register(sectionItemRoutes, { prefix: '/api/v1' });
 
   return server;
 }

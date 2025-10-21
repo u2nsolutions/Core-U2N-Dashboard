@@ -1,3 +1,4 @@
-import userRepository from './user.repository';
+import sectionItemRepository from './section-item.respository';
+import sectionRepository from './section.repository';
 
-export { userRepository };
+export { sectionItemRepository, sectionRepository };

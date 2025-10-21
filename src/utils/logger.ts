@@ -6,7 +6,8 @@ import { ENV } from '../constants/constants';
 const logger = (fastify: FastifyInstance) => {
   return pino({
     level: fastify.config.LOG_LEVEL,
-    ...(fastify.config.NODE_ENV === ENV.DEVELOPMENT && {
+    ...((fastify.config.NODE_ENV === ENV.LOCAL ||
+      fastify.config.NODE_ENV === ENV.DEVELOPMENT) && {
       transport: {
         target: 'pino-pretty',
         options: {

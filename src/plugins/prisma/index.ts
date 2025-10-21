@@ -1,12 +1,9 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@u2nsolutions/prisma-orm';
 import { FastifyInstance } from 'fastify';
 import fastifyPlugin from 'fastify-plugin';
 
 const prismaPlugin = async (fastify: FastifyInstance) => {
   try {
-    // Initialize Prisma client
-    const prisma = new PrismaClient({ log: ['query'] });
-
     // Test the connection
     await prisma.$connect();
 
@@ -14,11 +11,9 @@ const prismaPlugin = async (fastify: FastifyInstance) => {
 
     const dbUrl = fastify.config.DATABASE_URL;
 
-    if (environment === 'development') {
-      fastify.log.info(`Connected to Local PostgreSQL database: ${dbUrl}`);
-    } else {
-      fastify.log.info(`Connected to ${environment} database successfully`);
-    }
+    fastify.log.info(
+      `Connected to ${environment} database successfully with URL: ${dbUrl}`
+    );
 
     // Graceful shutdown
     fastify.addHook('onClose', async () => {

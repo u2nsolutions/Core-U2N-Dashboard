@@ -1,5 +1,5 @@
-import { PrismaClient } from '@prisma/client';
-import { DefaultArgs } from '@prisma/client/runtime/library';
+import { PrismaClient } from '@u2nsolutions/prisma-orm';
+import { DefaultArgs } from '@u2nsolutions/prisma-orm/generated/prisma/runtime/library';
 import { FastifyBaseLogger } from 'fastify';
 
 export interface ILogQuery {

@@ -1,5 +1,4 @@
-import supabaseBucketFilesRoutes from './supabase-bucket-files.routes';
-import supabaseBucketRoutes from './supabase-bucket.routes';
-import userRoutes from './user.routes';
+import sectionItemRoutes from './section-item.routes';
+import sectionRoutes from './section.routes';
 
-export { supabaseBucketFilesRoutes, supabaseBucketRoutes, userRoutes };
+export { sectionItemRoutes, sectionRoutes };

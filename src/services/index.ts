@@ -1,5 +1,4 @@
-import supabaseBucketFilesService from './supabase-bucket-files.service';
-import supabaseBucketService from './supabase-bucket.service';
-import userService from './user.service';
+import sectionItemService from './section-item.service';
+import sectionService from './section.service';
 
-export { supabaseBucketFilesService, supabaseBucketService, userService };
+export { sectionItemService, sectionService };

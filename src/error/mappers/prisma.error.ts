@@ -6,7 +6,7 @@ const primsaError = (error: any) => {
     const { statusCode, errorCode } =
       PRISMA_DB_ERRORS[error.code as keyof typeof PRISMA_DB_ERRORS];
     const detail = error.name || error.stack;
-    const fieldName = error.meta.target.join(',');
+    const fieldName = error?.meta?.target?.join(',') || error?.meta?.cause || 'unknown';
     return CustomError.create({
       httpCode: statusCode,
       message: detail,
